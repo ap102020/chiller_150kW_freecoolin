@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .scheme svg{display:block;width:100%;min-width:640px;height:auto}
 .scheme text{font-family:"Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}
 .scheme .t12{font-size:12px}.scheme .t13{font-size:13px;font-weight:600}.scheme .t15{font-size:15px;font-weight:700}
-.scheme .val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.scheme .val{font-size:13px;font-weight:700}
 .scheme .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
 .leg2{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px;color:var(--mut)}
 .leg2 span{display:inline-flex;align-items:center;gap:6px}
@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </style>
 <section class="band" id="schemeBox">
 <h2>Жива схема контурів</h2>
-<div class="scheme"><svg id="sch" viewBox="0 0 1000 560" role="img" aria-label="Схема холодильного і гідравлічного контурів з анімацією потоків"></svg></div>
+<div class="scheme"><svg id="sch" viewBox="0 -50 1000 610" role="img" aria-label="Схема холодильного і гідравлічного контурів з анімацією потоків"></svg></div>
 <div class="leg2">
  <span><i style="background:#d8432b"></i>Нагнітання</span><span><i style="background:#e39a1c"></i>Рідина</span><span><i style="background:#3fb0c8"></i>Після ЕРВ</span><span><i style="background:#2f6fd6"></i>Всмоктування</span>
  <span><i style="background:linear-gradient(90deg,#2f6fd6,#2fb7c8,#e39a1c)"></i>Вода/гліколь за температурою</span><span><i style="background:var(--idle)"></i>Немає потоку</span>
@@ -535,23 +535,23 @@ const txt=(x,y,s,cls,a)=>{const t=el('text',Object.assign({x,y,class:cls||'t12'}
 const fanG=[420,550,680].map(x=>{const g=el('g',{transform:`translate(${x} 30)`});el('circle',{r:17,class:'box'},g);const r=el('g',{},g);[0,120,240].forEach(a=>el('path',{d:'M0 0 L4 -14 L-4 -14 Z',transform:`rotate(${a})`,fill:'currentColor',style:'color:var(--ink)'},r));return r});
 txt(712,35,'3 вентилятори','t12');
 el('rect',{x:330,y:58,width:440,height:42,rx:4,class:'box',style:'fill:rgba(216,67,43,.10)'});txt(550,84,'Конденсатор (дві секції)','t13',{'text-anchor':'middle'});
-el('rect',{x:330,y:110,width:440,height:40,rx:4,class:'box',style:'fill:rgba(47,183,200,.12)'});txt(550,135,'Фрікулінг-теплообмінники (гліколь)','t13',{'text-anchor':'middle'});
+el('rect',{x:330,y:110,width:440,height:40,rx:4,class:'box',style:'fill:rgba(47,183,200,.12)'});txt(550,128,'Фрікулінг-теплообмінники (гліколь)','t13',{'text-anchor':'middle'});
 const vTa=txt(800,72,'','val');txt(800,56,'Вулиця','t12');
 sp('d1','M110 202 V80 H330');sp('d2','M190 202 V80');
 sp('cd','M336 70 H760 V92 H336');
 sp('l1','M330 92 H290 V200 H505');sp('l2','M505 200 H560 V260 H480');
 el('rect',{x:345,y:191,width:34,height:18,rx:3,class:'box'});txt(362,224,'фільтр','t12',{'text-anchor':'middle'});
 el('circle',{cx:415,cy:200,r:9,class:'box'});txt(415,224,'скло','t12',{'text-anchor':'middle'});
-el('path',{d:'M490 190 L520 210 L520 190 L490 210 Z',class:'box'});txt(505,182,'ЕРВ','t12',{'text-anchor':'middle'});
+el('path',{d:'M490 190 L520 210 L520 190 L490 210 Z',class:'box'});txt(505,226,'ЕРВ','t12',{'text-anchor':'middle'});
 sp('s1','M420 262 H260 V300 H110 V258');sp('s2','M190 300 V258');
 const kC=[[110,230,'К1'],[190,230,'К2']].map(([x,y,n])=>{const c=el('circle',{cx:x,cy:y,r:28,class:'box'});txt(x,y+5,n,'t13',{'text-anchor':'middle'});return c});
-txt(150,284,'компресори','t12',{'text-anchor':'middle'});
-const vHP=txt(120,48,'','val');const vLP=txt(270,322,'','val');
+txt(76,236,'компресори','t12',{'text-anchor':'end'});
+const vHP=txt(120,68,'','val');const vLP=txt(270,322,'','val');
 el('rect',{x:420,y:238,width:60,height:144,rx:4,class:'box',style:'fill:rgba(47,111,214,.08)'});txt(450,400,'Випарник','t13',{'text-anchor':'middle'});
 /* water */
 el('rect',{x:30,y:430,width:140,height:80,rx:6,class:'box'});txt(100,462,'Споживач','t13',{'text-anchor':'middle'});const vQ=txt(100,486,'','val',{'text-anchor':'middle'});
 sp('wo','M420 362 H100 V430');sp('wi','M170 470 H200 V530 H880 V488');
-sp('wfs','M880 452 V130 H770');sp('wfc','M770 130 H336');sp('wfr','M330 130 H312 V170 H720 V452');
+sp('wfs','M880 452 V143 H770');sp('wfc','M770 143 H336');sp('wfr','M330 143 H312 V170 H720 V452');
 sp('wby','M862 470 H720');sp('wj','M720 470 H700');
 el('rect',{x:600,y:452,width:100,height:36,rx:8,class:'box',style:'fill:rgba(44,98,184,.12)'});txt(650,475,'Бак 300 л','t12',{'text-anchor':'middle'});
 sp('wt','M600 470 H556');sp('wp','M526 470 H500 V362 H480');
@@ -559,8 +559,8 @@ const pC=[[540,470,'Н1'],[540,512,'Н2']].map(([x,y,n])=>{const c=el('circle',{
 el('path',{d:'M570 470 V512 H554 M526 512 H512 V470',fill:'none',stroke:'var(--idle)','stroke-width':3,'stroke-dasharray':'4 4'});
 el('path',{d:'M862 455 L898 485 L898 455 L862 485 Z',class:'box'});el('path',{d:'M880 470 L866 488 L894 488 Z',class:'box'});
 txt(906,500,'клапан','t12');const vV=txt(906,518,'','val');
-const vIn=txt(210,552,'','val');const vOut=txt(250,354,'','val');const vFc=txt(730,300,'','val');txt(730,284,'після фрікулінгу','t12');
-const vMode=txt(20,30,'','t15');const vSub=txt(20,52,'','t12');
+const vIn=txt(210,552,'','val');const vOut=txt(250,350,'','val');const vFc=txt(730,300,'','val');txt(730,284,'після фрікулінгу','t12');
+const vMode=txt(20,-28,'','t15');const vSub=txt(20,-8,'','t12');
 function scheme(dt){
  const ref=(X.k1+X.k2)>0,pw=X.pump>.05,val=X.valve;
  const set=(id,on,col,sp)=>{const s=SP[id];s.b.setAttribute('stroke',on?col:'var(--idle)');s.o.setAttribute('stroke-opacity',on?.85:0);if(on&&!still){s.off-=dt*sp;s.o.setAttribute('stroke-dashoffset',s.off.toFixed(1))}};
